@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Henrik Suqiasyan: I build things that solve real problems</title>
+    <meta
+      name="description"
+      content="I’m Henrik, from Armenia. I build apps that solve real problems and bring people together to get things done."
+    />
+    <meta name="theme-color" content="#0A070C" />
+    <meta name="color-scheme" content="only light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Henrik Suqiasyan" />
+    <meta property="og:description" content="I build things that solve real problems" />
+    <meta property="og:image" content="/media/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A violet sign cut from layers of paper, with a winter forest and mountains inside" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // До первой отрисовки решаем, показывать ли полёт: от этого зависит высота
+      // страницы. Второй раз полёт сам не повторяется, а при уменьшении движения
+      // не показывается совсем. Ключ — тот же, что FLIGHT.storageKey в config.js.
+      (function (root) {
+        var seen = false;
+        try {
+          seen = localStorage.getItem('henrik-flight-seen') === 'yes';
+        } catch (e) {}
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.classList.add('js');
+        root.dataset.flight = seen || calm ? 'off' : 'on';
+        // главный скрипт не загрузился: остаётся обычная страница без полёта
+        addEventListener(
+          'error',
+          function (event) {
+            if (event.target.tagName !== 'SCRIPT') return;
+            root.classList.remove('js');
+            root.dataset.flight = 'off';
+          },
+          true
+        );
+      })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <!-- draw:signDefs -->
+    <!-- draw:firSymbols -->
+
+    <header class="menu">
+      <a class="menu__sign" href="#top" aria-label="Henrik Suqiasyan, back to the top">
+        <svg viewBox="164 199 696 630" aria-hidden="true" focusable="false"><use href="#sign" stroke-width="100" /></svg>
+      </a>
+      <nav aria-label="Main menu">
+        <ul class="menu__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li class="menu__extra"><a href="#volunteering">Volunteering</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Первый экран и полёт -->
+      <section class="flight" id="top" aria-label="Henrik Suqiasyan">
+        <div class="flight__stage" tabindex="-1">
+          <div class="flight__sign">
+            <!-- draw:signPicture -->
+            <noscript><img class="flight__still" src="/media/flight-still.webp" alt="" /></noscript>
+          </div>
+          <canvas class="flight__canvas" aria-hidden="true"></canvas>
+          <div class="flight__light" aria-hidden="true"></div>
+          <div class="hero">
+            <h1 class="hero__title">
+              <span class="hero__name">Henrik Suqiasyan</span>
+              <span class="hero__line">I build things that solve real problems</span>
+            </h1>
+            <p class="hero__buttons">
+              <a class="button button--snow" href="#projects">Projects</a>
+              <a class="button button--line" href="#contact">Contact</a>
+            </p>
+          </div>
+          <div class="flight__controls">
+            <p class="flight__hint" data-flight-hint><span>Scroll<span class="flight__hint-more"> to fly inside</span></span></p>
+            <button class="button button--line button--small" type="button" data-flight-skip>Skip the flight</button>
+            <button class="button button--line button--small" type="button" data-flight-play hidden>Play the flight</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- О себе -->
+      <section class="about snowy" id="about" tabindex="-1" aria-labelledby="about-title">
+        <div class="about__edge"><!-- draw:icicles --></div>
+        <div class="wrap">
+          <h2 class="sr-only" id="about-title">About</h2>
+          <p class="about__lead">
+            I’m Henrik, from Armenia. I build apps that solve real problems and bring people together to get things done.
+          </p>
+          <div class="about__text">
+            <p>
+              I study Python and AI at school through FAST’s Generation AI program. At the 301 AD startup program I founded
+              Inview and took 3rd place out of 11.
+            </p>
+            <p>
+              I speak Armenian, Russian and English. I’ve loved astronomy since I was a kid, so on this site my skills are
+              stars.
+            </p>
+            <p>I’m open to startup collaborations, freelance projects and volunteering.</p>
+          </div>
+        </div>
+
+        <article class="ad301">
+          <div class="ad301__text wrap">
+            <h3 class="ad301__name">301 AD</h3>
+            <p class="ad301__what">Startup program, August 2026</p>
+            <p class="ad301__result">Founded <a href="#inview">Inview</a>, 3rd place out of 11</p>
+          </div>
+          <!-- draw:ridge -->
+        </article>
+
+        <article class="fast wrap">
+          <h3 class="fast__name">
+            <span class="sr-only">FAST, Foundation for Armenian Science and Technology</span>
+            <span class="fast__line" aria-hidden="true"><b>F</b>oundation for</span>
+            <span class="fast__line" aria-hidden="true"><b>A</b>rmenian</span>
+            <span class="fast__line" aria-hidden="true"><b>S</b>cience and</span>
+            <span class="fast__line" aria-hidden="true"><b class="fast__t">T</b>echnology</span>
+          </h3>
+          <div class="fast__text">
+            <p class="fast__program">Generation AI</p>
+            <p>A school program in Python and AI</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Проекты -->
+      <section class="projects snowy" id="projects" tabindex="-1" aria-labelledby="projects-title">
+        <div class="wrap">
+          <h2 class="title" id="projects-title">Projects</h2>
+        </div>
+
+        <article class="slt wrap" id="slt" tabindex="-1" aria-labelledby="slt-title">
+          <div class="slt__about">
+            <h3 class="slt__name" id="slt-title">SLT</h3>
+            <p class="slt__lead">
+              A Windows app that recognizes 250 American Sign Language signs through a webcam and shows the word in English,
+              Armenian and Russian.
+            </p>
+            <p class="actions">
+              <a class="button button--deep" href="https://henriksuqiasyan2010-gif.github.io/SLT/" target="_blank" rel="noopener"
+                >Download for Windows</a
+              >
+              <a class="link" href="https://github.com/henriksuqiasyan2010-gif/SLT" target="_blank" rel="noopener">Code on GitHub</a>
+            </p>
+          </div>
+
+          <figure class="screen">
+            <div class="screen__layers">
+              <svg class="screen__ink" aria-hidden="true" focusable="false"><rect class="screen__ticks" /><rect class="screen__line" /></svg>
+              <div class="screen__window">
+                <video
+                  class="screen__video"
+                  data-video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  width="1590"
+                  height="872"
+                  poster="/media/slt-poster.webp"
+                  aria-label="SLT on screen: a person signs to the webcam and the app shows the word"
+                >
+                  <source src="/media/slt-demo.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <button class="screen__pause" type="button" data-video-button hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path class="screen__pause-bars" d="M8.5 6v12M15.5 6v12" />
+                <path class="screen__pause-play" d="M8.5 5.8v12.4L18 12Z" />
+              </svg>
+              <span class="sr-only" data-video-label>Pause the video</span>
+            </button>
+            <figcaption>Interface shown in Armenian, also available in English and Russian</figcaption>
+          </figure>
+
+          <div class="accuracy">
+            <!-- draw:handDetail -->
+            <div>
+              <p class="accuracy__text"><strong>About 65% top-1</strong> on people the model has not seen</p>
+              <p class="accuracy__dots" aria-hidden="true"><!-- draw:accuracyDots --></p>
+            </div>
+          </div>
+
+          <div class="slt__team">
+            <p>
+              School project in a team of five. I came up with the idea, led the team and built the app, my teammates prepared
+              the presentation.
+            </p>
+            <p class="stack">Built with Python, PyTorch, MediaPipe and ONNX Runtime</p>
+          </div>
+        </article>
+
+        <article class="inview wrap" id="inview" tabindex="-1" aria-labelledby="inview-title">
+          <div class="inview__about">
+            <h3 class="inview__name" id="inview-title">Inview</h3>
+            <p class="inview__lead">
+              A web platform for teens aged 14–18 to find a first job, volunteering and people for joint projects.
+            </p>
+            <p>It is an MVP with moderation and age verification. It took 3rd place out of 11 at 301 AD.</p>
+            <p class="stack">Built with Next.js, TypeScript, Express and PostgreSQL</p>
+            <p class="actions">
+              <a class="button button--deep" href="https://inview-frontend-one.vercel.app/" target="_blank" rel="noopener"
+                >Open the demo</a
+              >
+            </p>
+          </div>
+
+          <div class="door" data-door>
+            <div class="door__frame">
+              <div class="door__contours" aria-hidden="true"></div>
+              <div class="door__way">
+                <ul class="door__list" id="door-inside">
+                  <li>First job</li>
+                  <li>Volunteering</li>
+                  <li>People for joint projects</li>
+                </ul>
+                <div class="door__leaf" aria-hidden="true">
+                  <span class="door__panel"></span><span class="door__panel"></span><span class="door__knob"></span>
+                </div>
+              </div>
+            </div>
+            <div class="door__light" aria-hidden="true"></div>
+            <button class="door__button" type="button" aria-expanded="false" aria-controls="door-inside" data-door-button>
+              <span data-door-label>Open the door</span>
+            </button>
+          </div>
+
+          <div class="photos" data-photos="inview" hidden></div>
+        </article>
+
+        <article class="green" id="green-rebirth" tabindex="-1" aria-labelledby="green-title">
+          <div class="green__about wrap">
+            <h3 class="green__name" id="green-title">Green Rebirth</h3>
+            <p class="green__lead">My tree-planting project. I gathered and led the volunteers, from negotiations to planting.</p>
+            <div class="green__facts">
+              <p>We earned the money for saplings by collecting waste paper in schools and selling it.</p>
+              <p>Volunteers received certificates, and name plates on the trees.</p>
+            </div>
+          </div>
+          <div class="photos wrap" data-photos="greenRebirth" hidden></div>
+          <form class="planter wrap" data-field-form>
+            <p class="planter__hint">Press the snow and a fir will grow.</p>
+            <label for="plate-name">Name on the plate</label>
+            <input id="plate-name" name="plate" type="text" maxlength="14" autocomplete="off" placeholder="Your name" />
+            <button class="button button--deep button--small" type="submit">Plant a tree</button>
+            <p class="sr-only" role="status" data-field-status></p>
+          </form>
+          <div class="field" data-field aria-hidden="true"><!-- draw:fieldHills --></div>
+        </article>
+      </section>
+
+      <!-- Навыки: ночное небо -->
+      <section class="skills nightly" id="skills" tabindex="-1" aria-labelledby="skills-title">
+        <div class="skills__edge"><!-- draw:icicles --></div>
+        <!-- draw:stars -->
+        <div class="wrap">
+          <h2 class="title" id="skills-title">Skills</h2>
+          <p class="skills__hint">Press a star to see where I used the skill.</p>
+        </div>
+        <div class="sky wrap" data-sky><!-- draw:constellations --></div>
+        <div class="note wrap" role="status">
+          <div class="note__paper" id="skill-note" data-note hidden>
+            <p class="note__name" data-note-name></p>
+            <p class="note__where" data-note-where></p>
+            <a class="note__link" data-note-link href="#slt"></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Волонтёрство -->
+      <section class="volunteering nightly" id="volunteering" tabindex="-1" aria-labelledby="volunteering-title">
+        <div class="wrap">
+          <h2 class="title" id="volunteering-title">Volunteering</h2>
+        </div>
+        <ul class="lanterns wrap">
+          <li>
+            <!-- draw:lantern round -->
+            <p><strong>COP17</strong> the UN biodiversity conference in Yerevan, October 2026</p>
+          </li>
+          <li>
+            <!-- draw:lantern diamond -->
+            <p><strong>MedMeet</strong></p>
+          </li>
+          <li>
+            <!-- draw:lantern tall -->
+            <p><strong>ISTC Foundation</strong> events</p>
+          </li>
+          <li>
+            <!-- draw:lantern bell -->
+            <p><strong>AUA</strong> several conferences at the American University of Armenia, as a videographer</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Чем могу помочь -->
+      <section class="help snowy" id="help" tabindex="-1" aria-labelledby="help-title">
+        <div class="help__edge"><!-- draw:icicles --></div>
+        <div class="wrap">
+          <h2 class="title" id="help-title">What I can help with</h2>
+          <ul class="signpost">
+            <li class="board board--right">
+              <p>A prototype that recognizes images, video or gestures</p>
+              <p class="board__proof"><a href="#slt">See SLT</a></p>
+            </li>
+            <li class="board board--left">
+              <p>A web app from idea to working demo</p>
+              <p class="board__proof"><a href="#inview">See Inview</a></p>
+            </li>
+            <li class="board board--right">
+              <p>A team and an event that actually happen</p>
+              <p class="board__proof"><a href="#green-rebirth">See Green Rebirth</a> <a href="#volunteering">See volunteering</a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Контакты -->
+      <section class="contact nightly" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="contact__edge"><!-- draw:icicles --></div>
+        <!-- draw:stars -->
+        <div class="wrap contact__body">
+          <h2 class="title" id="contact-title">Contact</h2>
+          <div class="email">
+            <a class="email__address" href="mailto:henrik.suqiasyan2010@gmail.com">henrik.suqiasyan2010<wbr />@gmail.com</a>
+            <button class="button button--snow button--small" type="button" data-copy="henrik.suqiasyan2010@gmail.com">Copy</button>
+          </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/henriksuqiasyan2010-gif" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/henrik-suqiasyan-437a74419" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li data-phone><button class="button button--line button--small" type="button" data-phone-button>Show number</button></li>
+          </ul>
+          <p class="sr-only" role="status" data-contact-status></p>
+        </div>
+        <div class="landscape" aria-hidden="true">
+          <!-- draw:ararat -->
+          <div class="landscape__snow"></div>
+          <!-- draw:man -->
+        </div>
+      </section>
+    </main>
+
+    <div class="flash" data-flash aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

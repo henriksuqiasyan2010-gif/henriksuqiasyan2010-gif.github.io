@@ -1,0 +1,203 @@
+/* About: первый абзац — главное заявление, остальные рядом обычным текстом. */
+.about {
+  z-index: 2;
+  padding-block: clamp(9rem, 20vw, 15rem) 0;
+  background: linear-gradient(var(--light), #f3ecff);
+}
+
+/* После полёта About поднимается прямо из снежного света: он начинается,
+   пока сцена ещё светлеет, поэтому сверху у него нет своего фона. */
+[data-flight='on'] .about {
+  margin-top: -42vh;
+  padding-top: 12vh;
+  background: linear-gradient(transparent, var(--light) 42vh, #f3ecff);
+}
+
+.about__edge {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12rem;
+  overflow: hidden;
+  --icicle-back: rgb(151 91 220 / 0.4);
+  --icicle-middle: var(--deep);
+  --icicle-front: var(--night);
+}
+
+[data-flight='on'] .about__edge {
+  display: none;
+}
+
+.about__lead {
+  max-width: 21em;
+  font-size: clamp(1.8rem, 1rem + 3.3vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+  text-wrap: pretty;
+}
+
+.about__text {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.85fr;
+  gap: 1.4rem 3.5rem;
+  margin-top: clamp(2rem, 4.5vw, 3.75rem);
+}
+
+@media (min-width: 60.01rem) {
+  /* в колонках строки одной длины: без одинокого слова внизу */
+  .about__text p {
+    text-wrap: balance;
+  }
+}
+
+/* 301 AD: одиннадцать вершин, флаг на третьей по высоте */
+.ad301 {
+  margin-top: var(--block);
+}
+
+.ad301__text {
+  position: relative;
+  z-index: 1;
+}
+
+.ad301__name {
+  font-size: clamp(4.5rem, 2rem + 10.5vw, 11rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  color: var(--violet);
+  translate: -0.065em 0; /* у цифры 3 есть поле слева: ставим её вровень с текстом */
+}
+
+.ad301__what {
+  margin-top: 1.4rem;
+}
+
+.ad301__result {
+  text-wrap: balance;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--deep);
+}
+
+.ad301__result a {
+  color: inherit;
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+.ridge {
+  width: min(100%, 100rem);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.peak__flag text {
+  font: 800 30px var(--font);
+  fill: var(--light);
+}
+
+.peak__pole {
+  stroke: var(--deep);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.peak__cloth {
+  fill: var(--deep);
+}
+
+.peak__body {
+  fill: url('#ridge-body');
+}
+
+.peak__side {
+  fill: url('#ridge-side');
+}
+
+.peak__snow {
+  fill: #fff;
+}
+
+.peak__shade {
+  fill: var(--lilac);
+}
+
+/* FAST: первые буквы полного названия складываются в аббревиатуру */
+.fast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem clamp(2.5rem, 9vw, 9rem);
+  padding-block: clamp(3rem, 7vw, 6rem) var(--block);
+}
+
+.fast__name {
+  position: relative;
+  font-size: clamp(1.7rem, 1rem + 3vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--deep);
+}
+
+.fast__line {
+  display: flex;
+  align-items: baseline;
+}
+
+.fast__line b {
+  font-size: 1.42em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--violet);
+}
+
+.fast__line .fast__t {
+  margin-right: -0.07em;
+}
+
+.fast__program {
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--deep);
+}
+
+@media (min-width: 60.01rem) {
+  /* слева у гряды низкие вершины: надпись стоит над ними */
+  .ad301__text {
+    margin-bottom: max(-9vw, -9rem);
+  }
+}
+
+@media (max-width: 60rem) {
+  .about__text {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+  }
+
+  .fast {
+    grid-template-columns: 1fr;
+  }
+
+  .ridge {
+    margin-top: 1.5rem;
+  }
+}
+
+/* на телефоне все вершины остаются на экране, поэтому флаг увеличен */
+@media (max-width: 40rem) {
+  .ridge {
+    margin-top: 4.5rem;
+  }
+
+  .peak__flag {
+    transform: scale(1.9);
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+  }
+}

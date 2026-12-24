@@ -1,0 +1,19 @@
+/* Цвета логотипа, размеры и шрифт. Остальные стили берут значения отсюда. */
+:root {
+  --night: #0a070c;
+  --deep: #3a1a78;
+  --violet: #975bdc;
+  --lilac: #b58de6;
+  --snow: #ede3ff;
+
+  /* оттенки с той же картинки */
+  --light: #f8f4ff; /* снежный свет: им заканчивается полёт и начинается About */
+  --rim: #c6a4fb; /* светлая кромка знака */
+  --paper: #2a2631; /* серая полоса контура */
+  --dusk: #1b0e35; /* ночь с лиловым светом у горизонта */
+
+  --font: 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', 'Varela Round', system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --block: clamp(5rem, 12vw, 10rem); /* расстояние между большими частями */
+  --focus: var(--deep);
+}

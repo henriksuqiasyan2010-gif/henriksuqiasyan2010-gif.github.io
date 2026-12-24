@@ -1,0 +1,852 @@
+/* Ночная половина: Skills, Volunteering и Contact, а между ними —
+   освещённый снег с указателем «What I can help with». */
+
+/* ---------- сосульки и звёзды ---------- */
+.skills__edge,
+.contact__edge,
+.help__edge {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 12rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.icicles {
+  top: -1px;
+  position: absolute;
+  left: 50%;
+  width: max(100%, 160rem);
+  height: 12.5rem;
+  translate: -50% 0;
+}
+
+.icicles__back {
+  fill: var(--icicle-back, rgb(151 91 220 / 0.55));
+}
+
+.icicles__middle {
+  fill: var(--icicle-middle, var(--lilac));
+}
+
+.icicles__front {
+  fill: var(--icicle-front, var(--snow));
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--rim);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.stars__small {
+  opacity: 0.4;
+}
+
+.stars__middle {
+  opacity: 0.6;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  padding-block: clamp(14rem, 24vw, 19rem) 0;
+  background: linear-gradient(#160b2b, var(--night) 45%);
+}
+
+.skills__hint {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-top: 1rem;
+  color: var(--rim);
+  text-wrap: balance;
+}
+
+/* Чистое небо под строкой: иначе звезда рядом с буквой похожа на точку. */
+.skills__hint::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.3rem -0.8rem;
+  border-radius: 99px;
+  background: #0f0918;
+  filter: blur(0.3rem);
+}
+
+.sky {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(3rem, 6vw, 5rem) 11rem;
+}
+
+.constellation {
+  position: relative;
+  aspect-ratio: 360 / 440;
+}
+
+/* созвездия висят на разной высоте, а не стоят в ряд */
+.constellation--door {
+  margin-top: clamp(2rem, 7vw, 6rem);
+}
+
+.constellation--fir {
+  margin-top: clamp(-3rem, -2vw, 0rem);
+}
+
+.constellation__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.constellation__lines line {
+  stroke: var(--violet);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.5;
+  transition:
+    opacity 0.4s,
+    stroke 0.4s;
+}
+
+.constellation__lines circle {
+  fill: var(--lilac);
+}
+
+.constellation.is-lit .constellation__lines line {
+  stroke: var(--rim);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* линии зажжённого созвездия прорисовываются заново */
+  .constellation.is-lit .constellation__lines line {
+    stroke-dasharray: 1;
+    animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}
+
+.constellation__stars li {
+  display: contents;
+}
+
+/* Звезда: круг 48 пикселей для пальца, подпись стоит рядом с ним. */
+.star {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  scroll-margin-bottom: 13rem; /* звезда, выбранная клавишей Tab, не прячется под запиской */
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.star__shape {
+  width: 1.9rem;
+  height: 1.9rem;
+  overflow: visible;
+  fill: var(--snow);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1),
+    fill 0.2s;
+}
+
+.star::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: radial-gradient(circle, rgb(198 164 251 / 0.75), rgb(151 91 220 / 0.28) 45%, transparent 70%);
+  opacity: 0.45;
+  transform: scale(0.9);
+  transition:
+    opacity 0.3s,
+    transform 0.35s;
+}
+
+.star__name {
+  position: absolute;
+  padding: 0.12rem 0.5rem;
+  border-radius: 99px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--snow);
+  background: rgb(10 7 12 / 0.72);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.star--top .star__name {
+  bottom: 100%;
+}
+
+.star--bottom .star__name {
+  top: 100%;
+}
+
+.star--left .star__name {
+  right: 88%;
+}
+
+.star--narrow .star__name {
+  width: min-content;
+  border-radius: 0.8rem;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .star:hover .star__shape {
+    transform: scale(1.25) rotate(20deg);
+  }
+
+  .star:hover::before {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.star[aria-pressed='true'] .star__shape {
+  fill: #fff;
+  transform: scale(1.45) rotate(45deg);
+}
+
+.star[aria-pressed='true']::before {
+  opacity: 1;
+  transform: scale(1.9);
+}
+
+.star[aria-pressed='true'] .star__name {
+  color: var(--deep);
+  background: var(--snow);
+}
+
+/* мини-звёзды вокруг созвездий */
+.lone {
+  position: absolute;
+}
+
+.lone--1 {
+  bottom: 9rem;
+  left: 12%;
+}
+
+.lone--2 {
+  bottom: 5.5rem;
+  left: 47%;
+}
+
+.lone--3 {
+  right: 9%;
+  bottom: 9.5rem;
+}
+
+.lone .star {
+  position: relative;
+  margin: 0;
+}
+
+.lone .star__shape {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* Записка о навыке прилипает к низу экрана: видна рядом с любой звездой. */
+.note {
+  position: sticky;
+  z-index: 3;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  min-height: 9.5rem;
+  display: flex;
+  align-items: end;
+  pointer-events: none;
+}
+
+.note__paper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.3rem 1.8rem;
+  align-items: center;
+  width: 100%;
+  padding: 1.15rem 1.5rem 1.15rem 1.8rem;
+  border-radius: 1.9rem;
+  color: var(--night);
+  background: var(--snow);
+  box-shadow:
+    0 0 0 0.45rem rgb(181 141 230 / 0.35),
+    0 1.2rem 2.4rem rgb(10 7 12 / 0.6);
+  pointer-events: auto;
+}
+
+.note__name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--deep);
+}
+
+.note__link {
+  --focus: var(--deep);
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.2rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--light);
+  background: var(--deep);
+}
+
+/* ---------- Volunteering ---------- */
+.volunteering {
+  overflow-x: clip;
+  padding-block: var(--block);
+  background: linear-gradient(var(--night), var(--dusk));
+}
+
+.lanterns {
+  --sag: 3.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* верёвка, на которой висят фонари */
+.lanterns::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 116vw;
+  height: var(--sag);
+  border-bottom: 3px solid var(--violet);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  translate: -50% 0;
+}
+
+.lanterns li {
+  --cord: 3rem;
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--at) + var(--cord)) 1rem 0;
+  text-align: center;
+}
+
+/* шнурок от верёвки до фонаря */
+.lanterns li::before {
+  content: '';
+  position: absolute;
+  top: var(--at);
+  left: 50%;
+  width: 3px;
+  height: calc(var(--cord) + 2.4rem);
+  background: var(--violet);
+  translate: -50% 0;
+}
+
+/* --at — высота верёвки над этим столбцом */
+.lanterns li:nth-child(1) {
+  --at: calc(var(--sag) * 0.86);
+  --cord: 2rem;
+}
+
+.lanterns li:nth-child(2) {
+  --at: calc(var(--sag) * 0.985);
+  --cord: 6.5rem;
+}
+
+.lanterns li:nth-child(3) {
+  --at: calc(var(--sag) * 0.985);
+  --cord: 1.2rem;
+}
+
+.lanterns li:nth-child(4) {
+  --at: calc(var(--sag) * 0.86);
+  --cord: 4.8rem;
+}
+
+.lantern {
+  width: clamp(7rem, 11vw, 9.5rem);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  transform-origin: 50% -3rem;
+}
+
+.lantern__paper {
+  fill: url('#lantern-light');
+  transition: filter 0.3s;
+}
+
+.lantern__fold {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+.lantern__cap {
+  fill: var(--violet);
+}
+
+.lantern__tail {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.lanterns li::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--at) + var(--cord) - 2rem);
+  left: 50%;
+  width: 17rem;
+  height: 17rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(198 164 251 / 0.42), transparent 65%);
+  opacity: 0.75;
+  pointer-events: none;
+  translate: -50% 0;
+  transition: opacity 0.4s;
+}
+
+.lanterns p {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.6rem;
+  text-wrap: balance;
+}
+
+.lanterns strong {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--rim);
+}
+
+@media (hover: hover) {
+  .lanterns li:hover .lantern__paper {
+    filter: brightness(1.12);
+  }
+
+  .lanterns li:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lanterns li:hover .lantern {
+    animation: swing 1.8s ease-in-out;
+  }
+
+  @keyframes swing {
+    20% {
+      transform: rotate(7deg);
+    }
+
+    45% {
+      transform: rotate(-5deg);
+    }
+
+    70% {
+      transform: rotate(2.5deg);
+    }
+  }
+}
+
+/* ---------- What I can help with ---------- */
+.help {
+  padding-block: clamp(11rem, 20vw, 15rem) clamp(4rem, 9vw, 8rem);
+  background: linear-gradient(var(--light), var(--snow));
+}
+
+/* с тёмного неба на снег: сосульки ночного цвета */
+.help__edge {
+  --icicle-back: rgb(151 91 220 / 0.4);
+  --icicle-middle: var(--deep);
+  --icicle-front: var(--dusk);
+}
+
+/* Указатель на лесной развилке: каждая доска ведёт к проекту. */
+.signpost {
+  --post: 1.6rem;
+  position: relative;
+  display: grid;
+  gap: 1.9rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: 3.2rem 4.5rem;
+}
+
+.signpost::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 1.35rem calc(50% - var(--post) / 2); /* низ столба спрятан в снегу */
+  width: var(--post);
+  border-radius: 99px 99px 0 0;
+  background: linear-gradient(90deg, #22104a, var(--deep) 60%, #22104a);
+}
+
+/* снег, насыпанный у столба */
+.signpost::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  width: 17rem;
+  height: 3rem;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(#fff 30%, rgb(255 255 255 / 0));
+  translate: -50% 0;
+}
+
+.board {
+  --tip: 3rem;
+  position: relative;
+  z-index: 1;
+  width: min(100% - var(--shift, 0%), 47rem); /* сдвинутая доска не выходит за край */
+  margin-left: var(--shift, 0%);
+  padding: 1.7rem calc(var(--tip) + 1.2rem) 1.6rem 2.2rem;
+  color: var(--light);
+}
+
+.board::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(var(--deep), #2d1360);
+  clip-path: polygon(0.7rem 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0.7rem 100%, 0 calc(100% - 0.7rem), 0 0.7rem);
+}
+
+/* полоска снега на верхней кромке доски */
+.board::after {
+  content: '';
+  position: absolute;
+  top: -0.4rem;
+  right: calc(var(--tip) - 0.3rem);
+  left: 0.4rem;
+  height: 0.85rem;
+  border-radius: 99px 99px 40% 60% / 99px 99px 100% 80%;
+  background: #fff;
+}
+
+.board--right {
+  --shift: 27%;
+  rotate: -0.9deg;
+}
+
+.board--left {
+  padding-inline: calc(var(--tip) + 1.2rem) 2.2rem;
+  rotate: 0.8deg;
+}
+
+.board--left::before {
+  scale: -1 1;
+}
+
+.board--left::after {
+  right: 0.4rem;
+  left: calc(var(--tip) - 0.3rem);
+}
+
+.board:nth-child(3) {
+  --shift: 21%;
+  rotate: -0.4deg;
+}
+
+.board > p:first-child {
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.board__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  margin-top: 0.35rem;
+}
+
+.board__proof a {
+  --focus: var(--rim);
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 700;
+  color: var(--rim);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+
+@media (hover: hover) {
+  .board__proof a:hover {
+    color: #fff;
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  overflow: hidden;
+  background: linear-gradient(var(--night) 35%, #1d0f3b 78%, #35196c);
+}
+
+.contact__body {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(14rem, 24vw, 19rem);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: clamp(1.8rem, 4vw, 3rem);
+}
+
+.email__address {
+  font-size: clamp(1rem, 5.25vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--snow);
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  background: var(--night); /* в адресе не должно быть лишних точек от звёзд */
+  box-shadow: 0 0 0.5rem 0.5rem var(--night);
+}
+
+.email .button {
+  min-width: 6.4rem;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2.4rem;
+  margin-top: 1.8rem;
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.6rem);
+}
+
+.contact__links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  border: 0;
+  font-weight: 700;
+  color: var(--rim);
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .email__address:hover,
+  .contact__links a:hover {
+    color: #fff;
+    text-decoration-color: var(--rim);
+  }
+}
+
+/* снова Арарат и человек в снегу, теперь ночью */
+.landscape {
+  position: relative;
+  height: clamp(20rem, 38vw, 34rem);
+  margin-top: 2rem;
+}
+
+.ararat {
+  position: absolute;
+  bottom: 26%;
+  left: 0;
+  width: 100%;
+  height: clamp(9rem, 19vw, 18rem);
+}
+
+.landscape__snow {
+  position: absolute;
+  right: -10%;
+  bottom: 0;
+  left: -10%;
+  height: 33%;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  background: linear-gradient(#a983e4, #6a41b5 75%);
+}
+
+.man {
+  position: absolute;
+  bottom: 13%;
+  left: max(var(--gutter), 50% - 32rem);
+  height: 62%;
+  width: auto;
+  overflow: visible; /* тень длиннее самой картинки */
+  fill: #07040c;
+  stroke: var(--lilac);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.man__shadow {
+  fill: #2b1160;
+  stroke: none;
+  opacity: 0.4;
+}
+
+@media (max-width: 60rem) {
+  /* на телефоне созвездия идут друг за другом, сдвигаясь то влево, то вправо */
+  .sky {
+    grid-template-columns: 1fr;
+    gap: 4.5rem;
+    justify-items: center;
+    padding-bottom: 3rem;
+  }
+
+  .constellation,
+  .constellation--door,
+  .constellation--fir {
+    width: min(100%, 23rem);
+    margin-top: 0;
+  }
+
+  .lone-stars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3.5rem 7rem;
+    padding-bottom: 3rem;
+  }
+
+  .lone {
+    position: static;
+  }
+
+  .lanterns {
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 34rem;
+    margin-left: var(--gutter);
+  }
+
+  .lanterns::before {
+    display: none;
+  }
+
+  /* фонари висят один под другим на общем шнурке */
+  .lanterns li,
+  .lanterns li:nth-child(n) {
+    --at: 0rem;
+    --cord: 1.6rem;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1.6rem;
+    align-items: center;
+    padding: 1.6rem 0 0;
+    text-align: left;
+  }
+
+  .lanterns li::before {
+    left: 3rem;
+  }
+
+  .lanterns li:first-child::before {
+    top: -1.5rem;
+    height: calc(var(--cord) + 3.6rem);
+  }
+
+  .lanterns li::after {
+    left: 3rem;
+    width: 12rem;
+    height: 12rem;
+    top: -0.6rem;
+  }
+
+  .lantern {
+    width: 6rem;
+  }
+
+  .lanterns p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .note {
+    min-height: 0;
+  }
+
+  .note__paper {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 1.1rem 1.2rem 1.2rem 1.4rem;
+  }
+
+  .note__where {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .board,
+  .board:nth-child(3) {
+    --tip: 1.7rem;
+    --shift: 0%;
+    padding: 1.4rem calc(var(--tip) + 0.8rem) 1.2rem 1.5rem;
+  }
+
+  .board--left {
+    padding: 1.4rem 1.5rem 1.2rem calc(var(--tip) + 0.8rem);
+  }
+
+  .man {
+    left: 7%;
+  }
+}
+
+/* маленький телефон: подписи звёзд мельче и ближе, чтобы не уйти за край */
+@media (max-width: 24rem) {
+  .star__name {
+    padding-inline: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .star--left .star__name {
+    right: 80%;
+  }
+}

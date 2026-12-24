@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+.env*
+*.log
+.claude
+
+# Исходные материалы: сайту они не нужны и остаются только на компьютере.
+portfolio-brief.md
+image.png
+SLT_demo_hello.mp4

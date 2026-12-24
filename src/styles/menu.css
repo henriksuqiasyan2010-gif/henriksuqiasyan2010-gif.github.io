@@ -1,0 +1,89 @@
+/* Меню всегда наверху: и во время полёта, и на снегу, и ночью. */
+.menu {
+  --focus: var(--rim);
+  position: fixed;
+  z-index: 50;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 99px;
+  color: var(--snow);
+  background: rgb(10 7 12 / 0.82);
+  box-shadow: 0 0 0 1px rgb(181 141 230 / 0.3);
+  backdrop-filter: blur(12px);
+  translate: -50% 0;
+}
+
+.menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu__sign {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99px;
+}
+
+.menu__sign svg {
+  width: 1.65rem;
+  height: 1.5rem;
+  stroke: var(--rim);
+}
+
+.menu__links {
+  display: flex;
+}
+
+.menu__links a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.05rem;
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.menu__links a[aria-current] {
+  color: var(--deep);
+  background: var(--snow);
+}
+
+@media (hover: hover) {
+  .menu__sign:hover,
+  .menu__links a:not([aria-current]):hover {
+    background: rgb(151 91 220 / 0.38);
+  }
+}
+
+@media (max-width: 40rem) {
+  .menu__extra {
+    display: none;
+  }
+
+  .menu__links a {
+    padding-inline: 0.68rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* совсем узкий экран или сильно увеличенный шрифт */
+@media (max-width: 22rem) {
+  .menu__links a {
+    padding-inline: 0.45rem;
+    font-size: 0.875rem;
+  }
+
+  .menu__sign {
+    width: 2.25rem;
+  }
+}

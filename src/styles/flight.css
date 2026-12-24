@@ -1,0 +1,268 @@
+/* Первый экран. По умолчанию это один экран; когда на <html> стоит
+   data-flight="on", раздел становится длинным и прокрутка ведёт камеру. */
+.flight {
+  --focus: var(--rim);
+  --screen: 100vh; /* весь экран */
+  --shown: 100vh; /* часть, не закрытая адресной строкой телефона */
+  position: relative;
+  color: var(--snow);
+  background: var(--night);
+}
+
+@supports (height: 1svh) {
+  .flight {
+    --screen: 100svh;
+    --shown: 100svh;
+  }
+
+  [data-flight='on'] .flight {
+    --screen: 100lvh;
+  }
+}
+
+/* 1 экран + FLIGHT.scrollScreens из config.js */
+[data-flight='on'] .flight {
+  height: calc(var(--screen) * 3.5);
+}
+
+.flight__stage {
+  position: sticky;
+  top: 0;
+  height: var(--screen);
+  min-height: 25rem;
+  overflow: hidden;
+  outline: none; /* фокус сюда ставит только кнопка «Play the flight» */
+}
+
+.flight__canvas,
+.flight__light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flight__canvas {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+
+[data-scene='ready'] .flight__canvas {
+  opacity: 1;
+}
+
+/* место знака: сюда же 3D-сцена ставит настоящий знак */
+.flight__sign {
+  --tall: min(var(--shown) * 0.66, 46vw, 50rem);
+  position: absolute;
+  top: calc(var(--shown) * 0.5);
+  right: max(5vw, (100vw - 92rem) / 2);
+  height: var(--tall);
+  aspect-ratio: 685.7 / 618.9;
+  translate: 0 -50%;
+}
+
+.sign-picture {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Картинка для устройств без WebGL: кадр из этой же сцены. Поля вокруг знака
+   большие (1,6 ширины слева, 0,7 справа, 0,7 высоты сверху, 1,5 снизу),
+   поэтому знак всегда попадает в своё место, а края экрана закрыты. */
+.flight__still {
+  position: absolute;
+  top: -70%;
+  left: -160%;
+  width: 330%;
+  max-width: none;
+  height: 320%;
+}
+
+.flight__light {
+  background: var(--light);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero {
+  position: absolute;
+  top: calc(var(--shown) * 0.53);
+  left: max(var(--gutter), (100vw - 92rem) / 2);
+  translate: 0 -50%;
+}
+
+.hero__name {
+  display: block;
+  max-width: min-content;
+  font-size: min(7.4vw, var(--shown) * 0.155, 8rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero__line {
+  display: block;
+  max-width: 17em;
+  margin-top: 0.7em;
+  font-size: clamp(1.25rem, min(2.1vw, var(--shown) * 0.042), 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--rim);
+  text-wrap: balance;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: clamp(1.1rem, var(--shown) * 0.036, 2.2rem);
+}
+
+.flight__controls {
+  position: absolute;
+  top: calc(var(--shown) - 1.5rem);
+  right: max(var(--gutter), (100vw - 92rem) / 2);
+  left: max(var(--gutter), (100vw - 92rem) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+  translate: 0 -100%;
+}
+
+/* на самом узком экране остаётся одно слово: Scroll */
+@media (max-width: 24rem) {
+  .flight__hint-more {
+    display: none;
+  }
+}
+
+.flight__controls .button {
+  margin-left: auto;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.flight__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--rim);
+}
+
+/* маленький камешек катится вниз по дорожке: подсказка, что надо крутить */
+.flight__hint::before {
+  content: '';
+  width: 0.6rem;
+  height: 2.1rem;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at 50% 0.3rem, var(--snow) 0.2rem, transparent 0.24rem) 0 0 / 100% 100% no-repeat,
+    rgb(151 91 220 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight__hint::before {
+    animation: hint 2.4s cubic-bezier(0.6, 0, 0.3, 1) 6; /* шесть раз, потом покой */
+  }
+
+  @keyframes hint {
+    0%,
+    25% {
+      background-position: 0 0;
+    }
+
+    70%,
+    100% {
+      background-position: 0 1.5rem;
+    }
+  }
+}
+
+/* подсказка нужна, только когда есть куда лететь */
+html:not([data-flight='on']) .flight__hint,
+html:not([data-flight='on']) [data-flight-skip] {
+  display: none;
+}
+
+/* вертикальный экран: знак сверху, текст снизу */
+@media (max-aspect-ratio: 1/1) {
+  /* под текстом чуть темнее, чтобы он читался поверх тумана */
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -5rem calc(var(--gutter) * -1) -6rem;
+    background: linear-gradient(transparent, rgb(10 7 12 / 0.62) 40%, rgb(10 7 12 / 0.5));
+  }
+
+  /* Знаку достаётся место между меню и именем. Высоту текста считаем из тех
+     же размеров шрифта, поэтому имя не наезжает на знак ни на каком телефоне. */
+  .flight__stage {
+    --name: min(16vw, var(--shown) * 0.085, 8rem);
+    --line: clamp(1.2rem, min(5.6vw, var(--shown) * 0.029), 2.25rem);
+    --text: calc(var(--name) * 1.96 + var(--line) * 3.15 + 4.5rem);
+    --sign-top: 5rem;
+    --sign-bottom: calc(var(--shown) - 5.4rem - var(--text) - 1rem);
+  }
+
+  .flight__sign {
+    --tall: max(6rem, min(77.6vw, var(--shown) * 0.38, var(--sign-bottom) - var(--sign-top)));
+    top: calc((var(--sign-top) + var(--sign-bottom)) / 2);
+    right: 50%;
+    translate: 50% -50%;
+  }
+
+  .hero {
+    transform-origin: 0 50%; /* растёт вправо и не уходит за левый край */
+    top: calc(var(--shown) - 5.4rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    translate: 0 -100%;
+  }
+
+  .hero__name {
+    font-size: var(--name);
+  }
+
+  .hero__line {
+    max-width: 15em;
+    font-size: var(--line);
+    margin-top: 0.55em;
+  }
+
+  .hero__buttons {
+    margin-top: 1.2rem;
+  }
+
+  .flight__controls {
+    top: calc(var(--shown) - 1.1rem);
+    right: var(--gutter);
+    left: var(--gutter);
+  }
+}
+
+/* телефон на боку: экран низкий, поэтому подсказка про прокрутку убрана */
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+  .flight__stage {
+    --middle: calc(var(--shown) / 2 + 2rem); /* середина места под меню */
+  }
+
+  .flight__sign {
+    --tall: max(6rem, min(var(--shown) * 0.66, 44vw, var(--shown) - 6rem));
+    top: var(--middle);
+  }
+
+  .hero {
+    top: var(--middle);
+  }
+
+  .flight__hint {
+    display: none;
+  }
+}

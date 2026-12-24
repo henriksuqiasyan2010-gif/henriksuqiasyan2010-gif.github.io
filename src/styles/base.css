@@ -1,0 +1,261 @@
+/* Основа: сброс, текст, кнопки и ссылки. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  line-height: 1.55;
+  color: var(--night);
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block: 5.5rem 1.5rem; /* сверху место для меню, снизу — для рамки фокуса */
+}
+
+body {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* у кнопок свой display, поэтому без этой строки hidden их не прячет */
+[hidden] {
+  display: none !important;
+}
+
+/* широкие рисунки (сосульки, холмы) не должны раздвигать страницу */
+main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+svg {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* рамка фокуса вокруг ссылок скруглена, как всё на сайте */
+:where(a) {
+  border-radius: 0.5rem;
+}
+
+/* раздел получает фокус только при переходе по меню, рамка вокруг него не нужна */
+section:focus,
+article:focus {
+  outline: none;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 75rem);
+  margin-inline: auto;
+}
+
+/* светлый снег и ночь */
+.snowy {
+  position: relative;
+  color: var(--night);
+  background: var(--light);
+}
+
+.nightly {
+  --focus: var(--rim);
+  position: relative;
+  color: var(--snow);
+  background: var(--night);
+}
+
+.title {
+  font-size: clamp(2.75rem, 1.7rem + 4.6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.snowy .title {
+  color: var(--deep);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+}
+
+.stack {
+  font-weight: 700;
+  color: var(--deep);
+}
+
+/* Кнопка с круглыми концами, как линии знака. При наведении вокруг неё
+   расходятся контуры — так же, как вокруг знака. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.7rem;
+  border: 0;
+  border-radius: 99px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.button--small {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.25rem;
+  font-size: 1rem;
+}
+
+.button--snow {
+  color: var(--deep);
+  background: var(--snow);
+}
+
+.button--deep {
+  color: var(--light);
+  background: var(--deep);
+}
+
+.button--line {
+  color: var(--snow);
+  background: rgb(10 7 12 / 0.72);
+  box-shadow: inset 0 0 0 2px var(--lilac);
+}
+
+@media (hover: hover) {
+  .button--snow:hover {
+    box-shadow:
+      0 0 0 5px rgb(181 141 230 / 0.6),
+      0 0 0 10px rgb(151 91 220 / 0.32);
+  }
+
+  .button--deep:hover {
+    box-shadow:
+      0 0 0 5px rgb(151 91 220 / 0.5),
+      0 0 0 10px rgb(151 91 220 / 0.2);
+  }
+
+  .button--line:hover {
+    background: var(--deep);
+    box-shadow:
+      inset 0 0 0 2px var(--rim),
+      0 0 0 5px rgb(151 91 220 / 0.35);
+  }
+}
+
+.button:active {
+  box-shadow: 0 0 0 3px rgb(151 91 220 / 0.7);
+}
+
+.link {
+  font-weight: 700;
+  color: var(--deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--violet);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* видно только программам чтения с экрана */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  --focus: var(--rim);
+  position: fixed;
+  z-index: 60;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 99px;
+  font-weight: 700;
+  color: var(--snow);
+  background: var(--deep);
+  opacity: 0;
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.defs {
+  position: absolute;
+}
+
+/* короткая вспышка снежного света: прячет прыжок через полёт */
+.flash {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: var(--light);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Скрипт не загрузился: то, что без него не работает, убираем, а дверь
+   Inview открываем, чтобы список за ней был виден. */
+html:not(.js) :is(.skills__hint, .planter, .door__button, [data-phone]) {
+  display: none;
+}
+
+html:not(.js) .star {
+  pointer-events: none;
+}
+
+html:not(.js) .door__list {
+  visibility: visible;
+}
+
+html:not(.js) .door__leaf {
+  transform: rotateY(78deg);
+}

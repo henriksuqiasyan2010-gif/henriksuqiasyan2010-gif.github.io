@@ -1,0 +1,639 @@
+/* Projects: у каждого проекта своя раскладка и свой рисунок. */
+.projects {
+  padding-top: clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(#f3ecff, var(--snow));
+}
+
+/* ---------- SLT ---------- */
+.slt {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.slt__name,
+.inview__name,
+.green__name {
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--deep);
+}
+
+.slt__name {
+  font-size: clamp(3.75rem, 2rem + 7vw, 8rem);
+  color: var(--violet);
+}
+
+.slt__lead,
+.inview__lead,
+.green__lead {
+  font-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--deep);
+  text-wrap: pretty;
+}
+
+.slt__lead {
+  margin-block: 1.1rem 1.8rem;
+}
+
+/* Экран лежит в коробке из листов бумаги, как лес внутри знака. */
+.screen {
+  --step: clamp(0.55rem, 1.15vw, 1.15rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 1.2rem;
+  align-items: start;
+  margin-right: calc(var(--gutter) * -0.45); /* коробка чуть выходит за колонку текста */
+}
+
+.screen__layers {
+  position: relative;
+  grid-column: 1 / -1;
+  padding: calc(var(--step) * 4);
+  border-radius: calc(var(--step) * 5);
+  background: var(--night);
+  box-shadow:
+    inset 0 0 0 var(--step) var(--paper),
+    inset 0 0 0 calc(var(--step) * 2) #110d14,
+    inset 0 0 0 calc(var(--step) * 3) #332c3f,
+    0 2rem 4rem -1.5rem rgb(58 26 120 / 0.55);
+}
+
+.screen__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+/* чёрточки на второй серой полосе и тонкая линия на чёрной */
+.screen__ticks {
+  x: calc(var(--step) * 2.5);
+  y: calc(var(--step) * 2.5);
+  width: calc(100% - var(--step) * 5);
+  height: calc(100% - var(--step) * 5);
+  rx: calc(var(--step) * 2.5);
+  stroke: var(--lilac);
+  stroke-width: calc(var(--step) * 0.36);
+  stroke-dasharray: 1.6 9.4;
+  opacity: 0.75;
+}
+
+.screen__line {
+  x: calc(var(--step) * 1.5);
+  y: calc(var(--step) * 1.5);
+  width: calc(100% - var(--step) * 3);
+  height: calc(100% - var(--step) * 3);
+  rx: calc(var(--step) * 3.5);
+  stroke: rgb(181 141 230 / 0.42);
+  stroke-width: 1.5;
+}
+
+/* Верхние 32 пикселя видео — полоса окна Windows, нижние 4 — край экрана.
+   Рамка ниже кадра на эти 36 пикселей, а картинка сдвинута вверх. */
+.screen__window {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1590 / 836;
+  border-radius: calc(var(--step) * 1);
+  background: var(--deep);
+  box-shadow: 0 0 0 3px var(--rim);
+}
+
+.screen__video {
+  position: absolute;
+  top: calc(-32 / 836 * 100%);
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1590 / 872;
+  object-fit: cover;
+}
+
+/* пауза стоит под коробкой справа, чтобы не закрывать видео */
+.screen__pause {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin-right: calc(var(--step) * 2);
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  color: var(--snow);
+  background: var(--deep);
+  cursor: pointer;
+}
+
+.screen__pause svg {
+  width: 1.5rem;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.screen__pause-play {
+  display: none;
+  stroke-width: 2.4;
+}
+
+.screen__pause.is-paused .screen__pause-play {
+  display: block;
+}
+
+.screen__pause.is-paused .screen__pause-bars {
+  display: none;
+}
+
+.screen figcaption {
+  grid-row: 2;
+  grid-column: 1;
+  padding-block: 0.5rem;
+  padding-left: calc(var(--step) * 2);
+  font-size: 1rem;
+}
+
+.accuracy {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.accuracy__text strong {
+  display: block;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--deep);
+}
+
+.accuracy__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+  max-width: 13.5rem;
+  margin-top: 0.8rem;
+}
+
+.accuracy__dots i {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 2px var(--lilac);
+}
+
+.accuracy__dots .on {
+  background: var(--violet);
+  box-shadow: none;
+}
+
+.hand {
+  flex: none;
+  width: 6.2rem;
+  height: auto;
+  overflow: visible;
+  touch-action: manipulation;
+}
+
+.hand__lines {
+  stroke: var(--lilac);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.hand__dots {
+  fill: var(--deep);
+}
+
+.slt__team {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 38rem;
+}
+
+/* ---------- Inview ---------- */
+.inview {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 3rem clamp(3rem, 8vw, 8rem);
+  align-items: center;
+  padding-top: var(--block);
+}
+
+.inview__name,
+.green__name {
+  font-size: clamp(3.25rem, 2rem + 5vw, 6.25rem);
+}
+
+.inview__about {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.inview__about .actions {
+  margin-top: 0.7rem;
+}
+
+/* Дверь: за ней свет и то, ради чего нужен Inview. */
+.door {
+  --ring: clamp(0.8rem, 1.2vw, 1.1rem);
+  position: relative;
+  grid-row: 1; /* дверь слева, хотя в тексте страницы она идёт после описания */
+  grid-column: 1;
+  justify-self: center;
+  width: min(100%, 21rem);
+  padding-bottom: 5.4rem;
+}
+
+.door__frame {
+  position: relative;
+  aspect-ratio: 5 / 7.4;
+}
+
+/* бумажные контуры вокруг проёма; снизу срезаны ровно по снегу */
+.door__contours {
+  position: absolute;
+  inset: 0;
+  border-radius: 50vmax 50vmax 0 0;
+  box-shadow:
+    0 0 0 0.3rem var(--rim),
+    0 0 0 calc(var(--ring) * 1.3) var(--paper),
+    0 0 0 calc(var(--ring) * 2.3) #110d14,
+    0 0 0 calc(var(--ring) * 3.2) #332c3f;
+  clip-path: inset(-5rem -5rem 0);
+}
+
+/* проём: за створкой светло */
+.door__way {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50vmax 50vmax 0 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 60% 100%, #fff 0, #fff 40%, transparent 100%),
+    linear-gradient(var(--lilac), var(--snow) 75%);
+  perspective: 56rem;
+  perspective-origin: 60% 45%;
+}
+
+.door__list {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 2.6rem;
+  display: grid;
+  gap: 1.1rem;
+  width: 9.6rem;
+  visibility: hidden;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--deep);
+  transition: visibility 0s 0.3s;
+}
+
+/* створка открывается внутрь, к свету */
+.door__leaf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1.25fr 1fr;
+  gap: 1.1rem;
+  padding: 2.4rem 1.6rem 1.6rem;
+  border-radius: 50vmax 50vmax 0 0;
+  background: linear-gradient(100deg, #2c1261, var(--deep) 65%);
+  box-shadow: inset -0.25rem 0 0 var(--lilac);
+  transform: rotateY(9deg);
+  transform-origin: 0 50%;
+  transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.door__panel {
+  border-radius: 0.8rem;
+  box-shadow:
+    inset 0 0 0 0.18rem rgb(181 141 230 / 0.4),
+    inset 0 0 0 0.7rem rgb(10 7 12 / 0.18);
+}
+
+.door__panel:first-child {
+  border-radius: 50vmax 50vmax 0.8rem 0.8rem;
+}
+
+.door__knob {
+  position: absolute;
+  top: 55%;
+  right: 0.7rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 99px;
+  background: var(--rim);
+}
+
+/* кнопка накрывает всю дверь: нажать можно куда угодно */
+.door__button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 0 0.6rem;
+  border: 0;
+  border-radius: 50vmax 50vmax 1.5rem 1.5rem;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.door__button span {
+  padding: 0.55rem 1.4rem 0.65rem;
+  border-radius: 99px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--deep);
+  background: var(--light);
+  box-shadow: inset 0 0 0 2px var(--violet);
+}
+
+/* полоса света на снегу: узкая из щели, широкая из открытой двери */
+.door__light {
+  position: absolute;
+  right: -3.5rem;
+  bottom: 0;
+  left: -3.5rem;
+  height: 5.4rem;
+  background: linear-gradient(#fff, rgb(255 255 255 / 0));
+  clip-path: polygon(83% 0, 87.5% 0, 97% 100%, 86% 100%);
+  transition: clip-path 0.85s cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+@media (hover: hover) {
+  .door:hover:not(.is-open) .door__leaf {
+    transform: rotateY(24deg);
+  }
+
+  .door:hover:not(.is-open) .door__light {
+    clip-path: polygon(76% 0, 87.5% 0, 97% 100%, 76% 100%);
+  }
+
+  .door__button:hover span {
+    background: var(--snow);
+  }
+}
+
+.door.is-open .door__leaf {
+  transform: rotateY(78deg);
+}
+
+.door.is-open .door__list {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.door.is-open .door__light {
+  clip-path: polygon(20% 0, 87.5% 0, 100% 100%, 4% 100%);
+}
+
+/* ---------- Green Rebirth ---------- */
+.green {
+  padding-top: var(--block);
+}
+
+.green__about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.8rem clamp(2.5rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.green__name {
+  grid-column: 1 / -1;
+}
+
+.green__facts {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.planter {
+  position: relative;
+  z-index: 1; /* поле под формой чуть заходит на неё и не должно забирать нажатия */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1rem;
+  margin-top: 2.6rem;
+}
+
+.planter__hint {
+  margin-right: 1.2rem;
+  font-weight: 700;
+  color: var(--deep);
+}
+
+.planter input {
+  width: 11rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--violet);
+  border-radius: 99px;
+  font-weight: 700;
+  color: var(--deep);
+  background: var(--light);
+}
+
+.planter input::placeholder {
+  font-weight: 500;
+  color: #6b4da3;
+  opacity: 1;
+}
+
+.field {
+  position: relative;
+  height: clamp(25rem, 46vw, 36rem);
+  margin-top: -1.5rem;
+  overflow: hidden;
+  isolation: isolate; /* порядок ёлок считается внутри поля, иначе они закрывают меню */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.field__hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.field__forest {
+  fill: #a987dd;
+}
+
+.field__forest--far {
+  fill: #cdb5f2;
+}
+
+.field__hill {
+  fill: #ddcdf9;
+}
+
+.field__hill--far {
+  fill: #d3bff6;
+}
+
+.field__hill--near {
+  fill: var(--snow);
+}
+
+.tree {
+  --fit: 1;
+  position: absolute;
+  width: 0;
+  height: 0;
+  scale: calc(var(--near) * var(--fit)); /* --near ставит planting.js: дальние ёлки меньше */
+}
+
+.tree__fir {
+  position: absolute;
+  bottom: -0.5rem;
+  left: -4.75rem;
+  width: 9.5rem;
+  height: 14.95rem;
+  transform-origin: 50% 97%;
+}
+
+/* тень на снегу */
+.tree::before {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: -3.6rem;
+  width: 8.6rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: rgb(58 26 120 / 0.2);
+}
+
+.tree__plate {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  min-width: 3rem;
+  max-width: 10rem;
+  overflow: hidden;
+  padding: 0.28rem 0.75rem 0.34rem;
+  border-radius: 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--deep);
+  background: var(--light);
+  box-shadow:
+    0 0 0 2px var(--violet),
+    0 0.3rem 0.5rem rgb(10 7 12 / 0.35);
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tree.is-new .tree__fir {
+    animation: grow 0.75s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+
+  .tree.is-new::before {
+    animation: spread 0.5s both;
+  }
+
+  .tree.is-new .tree__plate {
+    animation: hang 0.45s 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+  }
+
+  @keyframes grow {
+    from {
+      transform: scale(0.3, 0);
+    }
+  }
+
+  @keyframes spread {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @keyframes hang {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem) rotate(-14deg);
+    }
+  }
+}
+
+/* ---------- фотографии, которые добавятся позже ---------- */
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.inview .photos {
+  grid-column: 1 / -1;
+}
+
+.green .photos {
+  margin-top: 2.5rem;
+}
+
+.photos img {
+  display: block;
+  flex: 1 1 20rem;
+  width: 0;
+  min-width: min(100% - 1.8rem, 20rem); /* 1.8rem — поля слева и справа */
+  height: auto;
+  border-radius: 1.4rem;
+  box-shadow:
+    0 0 0 3px var(--rim),
+    0 0 0 0.9rem var(--paper);
+  margin: 0.9rem;
+}
+
+@media (max-width: 60rem) {
+  .slt,
+  .inview,
+  .green__about {
+    grid-template-columns: 1fr;
+  }
+
+  /* на узком экране коробка с видео занимает всю ширину */
+  .screen {
+    margin-inline: calc(var(--gutter) * -0.7);
+  }
+
+  .door {
+    grid-row: auto;
+    width: min(76%, 19rem);
+    margin-top: 2.5rem;
+  }
+}
+
+/* на телефоне поле узкое: ёлки меньше, а надписи на табличках крупнее */
+@media (max-width: 40rem) {
+  .tree {
+    --fit: 0.74;
+  }
+
+  .tree__plate {
+    font-size: 1.25rem;
+  }
+}
